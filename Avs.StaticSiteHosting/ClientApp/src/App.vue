@@ -3,9 +3,10 @@
     import ApiClient from './services/api-client';
     import AuthService from './services/auth-service';
     import UserNotificationService from './services/user-notification-service';
-    import { API_CLIENT, AUTH_SERVICE, CONFIG_PROVIDER, USER_NOTIFICATIONS_SERVICE } from './common/diKeys';
+    import { API_CLIENT, AUTH_SERVICE, CHAT_AGENT_SERVICE, CONFIG_PROVIDER, USER_NOTIFICATIONS_SERVICE } from './common/diKeys';
     import {  useRouter } from 'vue-router';
 import { ConfigProvider } from './services/confg-provider';
+import ChatAgentService from './services/ChatAgentService';
     
     const router = useRouter();
     
@@ -30,14 +31,17 @@ import { ConfigProvider } from './services/confg-provider';
     const apiClient = new ApiClient(authService);
     const clientConfigProvider = new ConfigProvider(apiClient);
     const userNotificationService = new UserNotificationService(authService);
+    const chatAgentService = new ChatAgentService(authService);
 
     provide(API_CLIENT, apiClient);
     provide(AUTH_SERVICE, authService);
     provide(USER_NOTIFICATIONS_SERVICE, userNotificationService);
     provide(CONFIG_PROVIDER, clientConfigProvider);
+    provide(CHAT_AGENT_SERVICE, chatAgentService);
 
     onBeforeUnmount(() => {
       userNotificationService.unSubscribeAll();
+      chatAgentService.unSubscribeAll();
     });
 </script>
 

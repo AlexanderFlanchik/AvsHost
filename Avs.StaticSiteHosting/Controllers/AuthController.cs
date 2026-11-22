@@ -30,20 +30,14 @@ namespace Avs.StaticSiteHosting.Web.Controllers
         {
             var login = loginModel.Login;
             var password = loginModel.Password;
-
-            _logger.LogInformation("Received an access token request from a user with login: {0}", login);
-
             var user = await _userService.GetUserByLoginAsync(login);
             
             if (user is null)
             {
-                _logger.LogWarning($"Login failed - invalid login \"{login}\" has been entered.");
-                
                 return BadRequest(new { error = $"Error: no user with login \"{login}\" has been found." });   
             }
 
             var userName = user.Name;
-
             if (!pwdHasher.VerifyPassword(user.Password, password))
             {
                 _logger.LogWarning($"Login failed - the user {userName} has entered invalid password.");
@@ -51,15 +45,8 @@ namespace Avs.StaticSiteHosting.Web.Controllers
                 return Unauthorized("Invalid password entered.");
             }
 
-            // Generate a token for user verified
             var (tokenValue, expiresAt) = jwtTokenProvider.GenerateToken(user); 
-            
-            var lastLoginTimestamp = DateTime.UtcNow;
-            
-            _logger.LogInformation($"Requested authentication token for the user {userName} at {lastLoginTimestamp} (UTC), succeded.");
-
-            // Update last login timestamp for the user
-            user.LastLogin = lastLoginTimestamp;
+            user.LastLogin = DateTime.UtcNow;
 
             await _userService.UpdateUserAsync(user);
 

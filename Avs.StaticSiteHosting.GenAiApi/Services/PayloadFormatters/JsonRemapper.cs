@@ -443,7 +443,7 @@ public sealed class JsonRemapper : IJsonRemapper
         IReadOnlyDictionary<string, string> eventRoutes,
         out ReadOnlySequence<byte> data)
     {
-        ReadOnlySpan<byte> eventPrefix = "event: "u8;
+        //ReadOnlySpan<byte> eventPrefix = "event: "u8;
         ReadOnlySpan<byte> dataPrefix  = "data: "u8;
         ReadOnlySpan<byte> doneToken   = "[DONE]"u8;
         

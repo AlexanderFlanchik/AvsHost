@@ -50,6 +50,14 @@ var dashboard = builder.AddProject<Projects.Avs_StaticSiteHosting_Web>("avs-stat
     .WaitFor(rabbitMq)
     .WithReference(genaiApi);
 
+builder.AddProject<Projects.Avs_StaticSiteHosting_ContentAgent>("avs-staticsitehosting-contentagent")
+    .WithReference(genaiApi)
+    .WithReference(rabbitMq)
+    .WithReference(dashboard)
+    .WaitFor(genaiApi)
+    .WaitFor(dashboard)
+    .WaitFor(rabbitMq);
+
 builder.AddProject<Projects.Avs_StaticSiteHosting_ContentHost>("avs-staticsitehosting-contenthost")
     .WithReference(rabbitMq)
     .WaitFor(rabbitMq)

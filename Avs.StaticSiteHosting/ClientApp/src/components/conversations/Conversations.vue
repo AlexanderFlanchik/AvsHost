@@ -89,6 +89,7 @@ const sendMessage = () => {
 
             <div class="left conversation-message-list">
                 <ConversationMessagesWrapper ref="conversationMessagesListRef" 
+                    height="auto"
                     :messagesToMakeReadHandler="messagesToMakeReadHandler" 
                     :conversationFilter="conversationFilter" 
                     :onUnreadConversation="onUnreadConversation" />

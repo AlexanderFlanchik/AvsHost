@@ -23,6 +23,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Avs.StaticSiteHosting.Servi
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Avs.StaticSiteHosting.GenAiApi", "..\Avs.StaticSiteHosting.GenAiApi\Avs.StaticSiteHosting.GenAiApi.csproj", "{03F66AC5-1016-4152-9E0B-35CFC0E3F795}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Avs.StaticSiteHosting.ContentAgent", "..\Avs.StaticSiteHosting.ContentAgent\Avs.StaticSiteHosting.ContentAgent.csproj", "{EFA307C9-C8EA-4516-8813-DAAA96FF74A5}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -69,6 +71,10 @@ Global
 		{03F66AC5-1016-4152-9E0B-35CFC0E3F795}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{03F66AC5-1016-4152-9E0B-35CFC0E3F795}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{03F66AC5-1016-4152-9E0B-35CFC0E3F795}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EFA307C9-C8EA-4516-8813-DAAA96FF74A5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EFA307C9-C8EA-4516-8813-DAAA96FF74A5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EFA307C9-C8EA-4516-8813-DAAA96FF74A5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EFA307C9-C8EA-4516-8813-DAAA96FF74A5}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

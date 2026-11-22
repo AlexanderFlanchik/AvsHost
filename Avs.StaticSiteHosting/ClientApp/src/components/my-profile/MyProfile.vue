@@ -341,7 +341,11 @@
                     <dl>
                         <dt>Messages history:</dt>
                         <dd>                            
-                            <ConversationMessagesWrapper ref="conversationMessagesListRef" :height="'calc(100vh - 390px)'"  />
+                            <ConversationMessagesWrapper ref="conversationMessagesListRef"
+                            :height="'calc(100vh - 390px)'"
+                            :messages-to-make-read-handler="null"
+                            :conversation-filter="null"
+                            :on-unread-conversation="null" />
                         </dd>
                     </dl>
                 </fieldset>

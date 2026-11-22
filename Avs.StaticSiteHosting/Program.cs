@@ -15,6 +15,7 @@ using Avs.StaticSiteHosting.Web.Messaging.SiteEvents;
 using Avs.StaticSiteHosting.Web.Messaging.SettingsProvider;
 using Microsoft.Extensions.Configuration;
 using Avs.StaticSiteHosting.Web.DTOs;
+using Avs.StaticSiteHosting.Web.Messaging.ContentAgent;
 using Microsoft.Extensions.Hosting;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -33,6 +34,7 @@ builder.Services.AddSignalRServices();
 builder.Services.AddIdentityServices();
 builder.Services.AddContentManagement();
 builder.Services.AddReports();
+builder.Services.AddContentAgentServices();
 
 builder.Services.AddUserHelpModule();
 builder.Services.AddConversationModule();
@@ -50,6 +52,8 @@ builder.Services.AddMessaging(x =>
     x.AddConsumer<SiteContentRequestConsumer>();
     x.AddConsumer<CloudSettingsRequestConsumer>();
     x.AddConsumer<SiteVisitedConsumer>();
+    x.AddConsumer<ContentGenerationTaskCompletedConsumer>();
+    x.AddConsumer<ContentGenerationStateChangedConsumer>();
     
     x.UseRabbitMq(cfg =>
     {
@@ -64,9 +68,17 @@ builder.Services.AddMessaging(x =>
             o.ExchangeName = "SiteVisited";
             o.IsQueueExclusive = true;
         });
+        
         cfg.ConfigureExchangeOptions<SiteError>(o => o.IsQueueExclusive = true);
+        cfg.ConfigureExchangeOptions<ContentUpdatedEvent>(o => o.IsExchangeDurable = false);
         cfg.ConfigureExchangeOptions<CustomRouteHandlerChanged>(o => o.IsExchangeDurable = false);
         cfg.ConfigureExchangeOptions<CustomRouteHandlersDeleted>(o => o.IsExchangeDurable = false);
+        cfg.ConfigureExchangeOptions<ContentGenerationPlanRequested>(o => o.IsQueueExclusive = true);
+        cfg.ConfigureExchangeOptions<ContentGenerationStateChanged>(o =>
+        {
+            o.IsQueueExclusive = true;
+        });
+        cfg.ConfigureExchangeOptions<ContentGenerationTaskCompleted>(o => o.IsQueueExclusive = true);
     });
 });
 
@@ -94,5 +106,6 @@ app.MapGet("/well-known/config", (IConfiguration config) =>
 
 app.MapControllers();
 app.MapHub<UserNotificationHub>("/user-notification");
+app.MapHub<ChatAgentHub>("/chat-agent");
 
 app.Run();

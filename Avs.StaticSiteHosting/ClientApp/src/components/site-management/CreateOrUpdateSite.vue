@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, inject, onMounted, reactive, Ref, watch } from 'vue';
+import { computed, inject, onMounted, reactive, ref, Ref, watch } from 'vue';
 import { ContentFile } from '../../common/ContentFile';
 import { useRoute, useRouter } from 'vue-router';
 import { ResourceMapping, SiteContextManager } from '../../services/SiteContextManager';
@@ -17,6 +17,7 @@ import { NewCreatedContentHolder } from '../../services/NewCreatedContentHolder'
 import DatabaseNameInput from './DatabaseNameInput.vue';
 import { CustomRouteHandler } from './CustomRouteHandler';
 import CustomerHandlerList from './CustomerHandlerList.vue';
+import ContentAgent from './ContentAgent.vue';
 
 interface CreateOrUpdateSiteModel {
     title: string;
@@ -379,6 +380,14 @@ const openPageEditor = async (file: ContentFile) => {
     });
 };
 
+const contentAgentRef = ref<InstanceType<typeof ContentAgent> | null>(null);
+
+const onContentAgentClicked = async () => {
+    await getUploadSessionId();
+
+    contentAgentRef.value?.open();
+};
+
 const onCustomHandlersChanged = (handlers: Array<CustomRouteHandler>) => {
     model.customRouteHandlers = handlers;
 };
@@ -497,6 +506,8 @@ const applyValidationErrorClass = computed(() => {
         <div class="site-form-holder-right">           
             <div class="editor-buttons-container">
                 <button class="btn btn-primary" @click="newHtmlPage">New HTML Page</button>
+                <button class="btn btn-primary" @click="onContentAgentClicked">Content Agent</button>
+                <ContentAgent :uploadSessionId="model.uploadSessionId" ref="contentAgentRef" :onFileGenerated="(files) => model.uploaded = [...files]" />
             </div>
             <div class="uploaded-content-holder">
                 <div>
@@ -507,7 +518,7 @@ const applyValidationErrorClass = computed(() => {
                         :uploaded="model.uploaded" 
                         :openPageEditor="openPageEditor"
                         :onNewSessionHanlder="(newSessionId: string)=> model.uploadSessionId = newSessionId"
-                        :onUploaded="(contentFiles: ContentFile[]) => model.uploaded = contentFiles" 
+                        :onUploaded="(contentFiles: ContentFile[]) => model.uploaded = [...contentFiles]" 
                     />
                 </div>
                 <div class="custom-handlers-container">
@@ -559,6 +570,8 @@ const applyValidationErrorClass = computed(() => {
         clear: both;
         padding-top: 55px;
         padding-right: 5px;
+        display: flex;
+        gap: 5px;
     }
     .uploaded-content-holder {
         clear: both;

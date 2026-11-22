@@ -3,6 +3,7 @@ using Avs.StaticSiteHosting.Reports.Services;
 using Avs.StaticSiteHosting.Shared.Common;
 using Avs.StaticSiteHosting.Web.Services;
 using Avs.StaticSiteHosting.Web.Services.AdminConversation;
+using Avs.StaticSiteHosting.Web.Services.ContentAgent;
 using Avs.StaticSiteHosting.Web.Services.ContentManagement;
 using Avs.StaticSiteHosting.Web.Services.Databases;
 using Avs.StaticSiteHosting.Web.Services.EventLog;
@@ -152,6 +153,17 @@ namespace Avs.StaticSiteHosting.Web.Common
             services.AddScoped<IReportRenderer, PdfReportRenderer>()
                     .AddScoped<IReportRenderer, XlsxReportRenderer>();
 
+            return services;
+        }
+    }
+
+    public static class ContentAgentExtensions
+    {
+        public static IServiceCollection AddContentAgentServices(this IServiceCollection services)
+        {
+            services.AddScoped<IContentTaskPublisher, ContentTaskPublisher>();
+            services.AddSingleton<IUiNotificationService, UiNotificationService>();
+            
             return services;
         }
     }

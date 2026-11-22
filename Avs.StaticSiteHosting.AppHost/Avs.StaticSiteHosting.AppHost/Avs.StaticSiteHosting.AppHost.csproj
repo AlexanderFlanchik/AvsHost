@@ -21,6 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\Avs.StaticSiteHosting.ContentAgent\Avs.StaticSiteHosting.ContentAgent.csproj" />
     <ProjectReference Include="..\..\Avs.StaticSiteHosting.ContentHost\Avs.StaticSiteHosting.ContentHost.csproj" />
     <ProjectReference Include="..\..\Avs.StaticSiteHosting.DataMigrator\Avs.StaticSiteHosting.DataMigrator.csproj" />
     <ProjectReference Include="..\..\Avs.StaticSiteHosting.GenAiApi\Avs.StaticSiteHosting.GenAiApi.csproj" />

@@ -78,3 +78,5 @@ Avs.StaticSiteHosting.AppHost/Avs.StaticSiteHosting.ServiceDefaults/obj
 /Avs.StaticSiteHosting.GenAiApi/bin/obj
 /Avs.StaticSiteHosting.Tests/bin
 /Avs.StaticSiteHosting.Tests/obj
+/Avs.StaticSiteHosting.ContentAgent/obj
+/Avs.StaticSiteHosting.ContentAgent/bin
