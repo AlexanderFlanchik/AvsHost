@@ -12,6 +12,7 @@ var rbUsername = builder.AddParameter("rb-username");
 var rbPassword = builder.AddParameter("rb-password", secret: true);
 
 var mongo = builder.AddMongoDB("mongo", 27017, dbUsername, dbPassword)
+    .WithImageTag("8.2")
     .WithLifetime(ContainerLifetime.Persistent)
     .WithDataVolume();
 
@@ -26,7 +27,7 @@ var rabbitMq = builder.AddRabbitMQ("AvsBroker", rbUsername, rbPassword, 55720)
 var redis = builder.AddRedis("avs-redis");
 
 var customRouteApi = builder
-    .AddBunApp("custom-route-api", "../../avs.staticsitehosting.customrouteapi")
+    .AddBunApp("custom-route-api", "../../Avs.StaticSiteHosting.CustomRouteApi", "index.ts")
     .WithEnvironment("MONGODB_CONNECTION_STRING", mongoDb)
     .WithEnvironment("RABBITMQ_CONNECTION_STRING", rabbitMq)
     .WithHttpEndpoint(port: 3032, env: "SERVICE_PORT")
@@ -38,25 +39,25 @@ var ollama = builder.AddOllama("ollama", port: 11434)
 
 var coderModel = ollama.AddModel("qwen2.5-coder:14b");
 
-var genaiApi = builder.AddProject<Projects.Avs_StaticSiteHosting_GenAiApi>("avs-staticsitehosting-genaiapi")
-    .WithReference(genaiDb)
+var genaiApi = builder.AddDotnetProject("avs-staticsitehosting-genaiapi", "../../Avs.StaticSiteHosting.GenAiApi/Avs.StaticSiteHosting.GenAiApi.csproj")
+    .WithReference(genaiDb, connectionName: "mongo")
     .WithReference(redis)
     .WaitFor(genaiDb)
     .WaitFor(redis)
     .WaitFor(coderModel);
 
-builder.AddProject<Projects.Avs_StaticSiteHosting_DataMigrator>("avs-staticsitehosting-datamigrator")
-    .WithReference(mongoDb)
+builder.AddDotnetProject("avs-staticsitehosting-datamigrator", "../../Avs.StaticSiteHosting.DataMigrator/Avs.StaticSiteHosting.DataMigrator.csproj")
+    .WithReference(mongoDb, connectionName: "mongo")
     .WaitFor(mongoDb);
 
-var dashboard = builder.AddProject<Projects.Avs_StaticSiteHosting_Web>("avs-staticsitehosting-web")
-    .WithReference(mongoDb)
+var dashboard = builder.AddDotnetProject("avs-staticsitehosting-web", "../../Avs.StaticSiteHosting/Avs.StaticSiteHosting.Web.csproj")
+    .WithReference(mongoDb, connectionName: "mongo")
     .WaitFor(mongoDb)
     .WithReference(rabbitMq)
     .WaitFor(rabbitMq)
     .WithReference(genaiApi);
 
-builder.AddProject<Projects.Avs_StaticSiteHosting_ContentAgent>("avs-staticsitehosting-contentagent")
+builder.AddDotnetProject("avs-staticsitehosting-contentagent", "../../Avs.StaticSiteHosting.ContentAgent/Avs.StaticSiteHosting.ContentAgent.csproj")
     .WithReference(genaiApi)
     .WithReference(rabbitMq)
     .WithReference(dashboard)
@@ -64,7 +65,7 @@ builder.AddProject<Projects.Avs_StaticSiteHosting_ContentAgent>("avs-staticsiteh
     .WaitFor(dashboard)
     .WaitFor(rabbitMq);
 
-builder.AddProject<Projects.Avs_StaticSiteHosting_ContentHost>("avs-staticsitehosting-contenthost")
+builder.AddDotnetProject("avs-staticsitehosting-contenthost", "../../Avs.StaticSiteHosting.ContentHost/Avs.StaticSiteHosting.ContentHost.csproj")
     .WithReference(rabbitMq)
     .WaitFor(rabbitMq)
     .WithReference(dashboard)

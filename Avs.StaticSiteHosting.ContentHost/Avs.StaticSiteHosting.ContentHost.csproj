@@ -11,7 +11,7 @@
     <PackageReference Include="Avs.Messaging.RabbitMq" Version="1.0.10" />
     <PackageReference Include="AWSSDK.S3" Version="4.0.100" />
     <PackageReference Include="Microsoft.Extensions.ServiceDiscovery" Version="10.7.0" />
-    <PackageReference Include="SixLabors.ImageSharp" Version="3.1.12" />
+    <PackageReference Include="SixLabors.ImageSharp" Version="4.1.4" />
   </ItemGroup>
 
   <ItemGroup>
