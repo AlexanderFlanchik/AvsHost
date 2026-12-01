@@ -33,11 +33,17 @@ var customRouteApi = builder
     .WaitFor(mongoDb)
     .WaitFor(rabbitMq);
 
+var ollama = builder.AddOllama("ollama", port: 11434)
+    .WithDataVolume();
+
+var coderModel = ollama.AddModel("qwen2.5-coder:14b");
+
 var genaiApi = builder.AddProject<Projects.Avs_StaticSiteHosting_GenAiApi>("avs-staticsitehosting-genaiapi")
     .WithReference(genaiDb)
     .WithReference(redis)
     .WaitFor(genaiDb)
-    .WaitFor(redis);
+    .WaitFor(redis)
+    .WaitFor(coderModel);
 
 builder.AddProject<Projects.Avs_StaticSiteHosting_DataMigrator>("avs-staticsitehosting-datamigrator")
     .WithReference(mongoDb)

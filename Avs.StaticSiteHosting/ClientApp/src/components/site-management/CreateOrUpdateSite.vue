@@ -507,7 +507,7 @@ const applyValidationErrorClass = computed(() => {
             <div class="editor-buttons-container">
                 <button class="btn btn-primary" @click="newHtmlPage">New HTML Page</button>
                 <button class="btn btn-primary" @click="onContentAgentClicked">Content Agent</button>
-                <ContentAgent :uploadSessionId="model.uploadSessionId" ref="contentAgentRef" :onFileGenerated="(files) => model.uploaded = [...files]" />
+                <ContentAgent :uploadSessionId="model.uploadSessionId" ref="contentAgentRef" :onFileGenerated="(files) => model.uploaded = [...model.uploaded, ...files]" />
             </div>
             <div class="uploaded-content-holder">
                 <div>

@@ -20,7 +20,7 @@ public record CreateVendorRequest(
     string Description,
     [Required] string BaseUrl,
     [Required] string ApiKey,
-    string CustomSettings);
+    string? CustomSettings = null);
 
 public record UpdateVendorRequest(
     string? Description,
